@@ -1,7 +1,7 @@
 
 # Human Re-sequencing Data Analysis
 
-This repository includes several workflows written in Common Workflow Language (CWL) for human resequence data analysis. Before running this workflow, please read GATK3 license, especially for non-academic users. https://software.broadinstitute.org/gatk/about/license.html
+This repository includes several workflows written in Common Workflow Language (CWL) for human resequence data analysis. Before running this workflow, please read [GATK3 license](https://software.broadinstitute.org/gatk/about/license.html), especially for non-academic users. 
 
 ## Preparation for running workflows
 <details><summary>Server recommendations</summary><div>
