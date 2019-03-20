@@ -4,12 +4,44 @@
 This repository includes several workflows written in Common Workflow Language (CWL) for human resequence data analysis. Before running this workflow, please read GATK3 license, especially for non-academic users. https://software.broadinstitute.org/gatk/about/license.html
 
 ## Preparation for running workflows
-- Server recommendations
-  - Memory ≥ 64GB
-  - #. Threads ≥ 16
-  - Disk space ≥ 4TB
-- Install CWL execution engine on your server. We tested our workflows on cwltool (version 1.0.20181217162649). 
+<details><summary>Server recommendations</summary><div>
 
+- Memory ≥ 64GB
+- #. Threads ≥ 16
+- Disk space ≥ 4TB
+</div></details>
+
+<details><summary>Install software</summary><div>
+
+- Install CWL execution engine on your server. We tested our workflows on cwltool (version 1.0.20181217162649). 
+</div></details>
+
+<details><summary>Data required to run workflows</summary><div>
+
+- Reference genome data and index files
+  - hs37d5.fa
+  - hs37d5.fa.amb
+  - hs37d5.fa.ann
+  - hs37d5.fa.bwt
+  - hs37d5.fa.pac
+  - hs37d5.fa.sa
+  - hs37d5.fa.dict
+  - hs37d5.fa.fai
+  - hs37d5.fa.autosomal.interval_list
+  - hs37d5.fa.chrX.interval_list
+  - hs37d5.fa.chrY.interval_list
+- Reference genome data with masking XTR region and index files
+  - hs37d5_PAR3.fa
+  - hs37d5_PAR3.fa.amb
+  - hs37d5_PAR3.fa.ann
+  - hs37d5_PAR3.fa.bwt
+  - hs37d5_PAR3.fa.pac
+  - hs37d5_PAR3.fa.sa
+  - hs37d5_PAR3.fa.dict
+  - hs37d5_PAR3.fa.fai  
+
+We will create download site to provide these data in near future.
+</div></details>
 
 # From FastQ file(s) to a BAM file
 
@@ -102,4 +134,3 @@ Output of this workflow includes the following files:
   - Results of mapping onto human reference genome in BAM format.
 
 </div></details>
-
