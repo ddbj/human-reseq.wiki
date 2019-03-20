@@ -19,6 +19,7 @@ This repository includes several workflows written in Common Workflow Language (
 - Then, the SAM file is sorted and converted into BAM file using picard SortSam command (version 2.10.6).
 
 <details><summary>Usage example</summary><div>
+
 ```
 $ cwltool Workflows/fastqPE2bam.cwl <job-file>
 ```
