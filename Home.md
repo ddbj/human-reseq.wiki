@@ -31,8 +31,8 @@ $ cwltool Workflows/fastqPE2bam.cwl <job-file>
 reference:
     class: File
     format: http://edamontology.org/format_1929
-    path: ../../human-reseq.REF/hs37d5.fa
-RG_ID: small.ERR034597 # type "string"
+    path: <font color="Tomato">../../human-reseq.REF/hs37d5.fa</font>
+RG_ID: <font color="Tomato">small.ERR034597</font> # type "string"
 RG_PL: ILLUMINA # type "string"
 RG_PU: small.ERR034597 # type "string"
 RG_LB: small.ERR034597 # type "string"
