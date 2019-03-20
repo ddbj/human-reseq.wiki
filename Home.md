@@ -134,3 +134,87 @@ Output of this workflow includes the following files:
   - Results of mapping onto human reference genome in BAM format.
 
 </div></details>
+
+
+## Workflows/fastqSE2bam.cwl
+- This workflow takes as input a single-end (SE) fastq file and outputs a BAM file.
+- SE fastq file is mapped onto a human reference genome using BWA MEM (version 0.7.12), which outputs a SAM file.
+- Then, the SAM file is sorted and converted into BAM file using picard SortSam command (version 2.10.6).
+
+<details><summary>Usage example</summary><div>
+
+```
+$ cwltool Workflows/fastqSE2bam.cwl <job-file>
+```
+</div></details>
+
+<details><summary>Job file example</summary><div>
+
+```
+reference:
+    class: File
+    format: http://edamontology.org/format_1929
+    path: ../../human-reseq.REF/hs37d5.fa
+RG_ID: ERR034597 # type "string"
+RG_PL: ILLUMINA # type "string"
+RG_PU: ERR034597 # type "string"
+RG_LB: ERR034597 # type "string"
+RG_SM: NA18942 # type "string"
+fq:
+    class: File
+    path: ../../human-reseq.DATA/ERR034597_1.fastq
+    format: http://edamontology.org/format_1930
+nthreads: 16 # type "int"
+outprefix: ERR034597 # type "string"
+```
+</div></details>
+
+<details><summary>Input parameters specified in job file</summary><div>
+
+- reference (type "File")
+  - Specify FASTA file for reference genome sequence that are used in mapping. Index files (.amb / .ann / .bwt / .pac / .sa) created by BWA are needed. 
+
+- RG_ID (type "string")
+  - Specify read group identifier. 
+
+- RG_PL (type "string")
+  - Specify read group platform/technology. 
+
+- RG_PU (type "string")
+  - Specify read group platform unit.
+
+- RG_LB (type "string")
+  - Specify read group library identifier.
+
+- RG_SM (type "string")
+  - Specify read group sample identifier.
+
+- fq (type "File")
+  - Specify FASTQ file of single-end reads.
+
+- nthreads (type "int")
+  - Specify the number of threads to be used.
+
+- outprefix (type "string")
+  - Specify output prefix. 
+
+See [Sequence Alignment/Map Format Specification](http://samtools.github.io/hts-specs/SAMv1.pdf) for details of read group description
+</div></details>
+
+<details><summary>Steps in this workflow</summary><div>
+
+- bwa mem (Version 0.7.12)
+- picard SortSam (Version 2.10.6)
+</div></details>
+
+<details><summary>Output files</summary><div>
+
+Output of this workflow includes the following files:
+
+- <outprefix>.sam
+  - Results of mapping onto human reference genome in SAM format.
+
+- <outprefix>.bam
+  - Results of mapping onto human reference genome in BAM format.
+
+</div></details>
