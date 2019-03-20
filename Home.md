@@ -85,13 +85,15 @@ outprefix: ERR034597 # type "string"
 See [Sequence Alignment/Map Format Specification](http://samtools.github.io/hts-specs/SAMv1.pdf) for details of read group description
 </div></details>
 
-<details><summary>Workflow steps</summary><div>
+<details><summary>Steps in this workflow</summary><div>
 
 - bwa mem (Version 0.7.12)
 - picard SortSam (Version 2.10.6)
 </div></details>
 
 <details><summary>Output files</summary><div>
+
+Output of this workflow includes the following files:
 
 - <outprefix>.sam
   - Results of mapping onto human reference genome in SAM format.
