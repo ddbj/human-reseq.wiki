@@ -18,9 +18,9 @@ This repository includes several workflows written in Common Workflow Language (
 - PE fastq files are mapped onto a human reference genome using BWA MEM (version 0.7.12), which outputs a SAM file.
 - Then, the SAM file is sorted and converted into BAM file using picard SortSam command (version 2.10.6).
 
-<details><summary>Usage example</summary>
+<details><summary>Usage example</summary><div>
 \```
 $ cwltool Workflows/fastqPE2bam.cwl <job-file>
 \```
-</details>
+</div></details>
 
