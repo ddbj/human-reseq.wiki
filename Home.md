@@ -6,5 +6,5 @@ This repository includes several workflows written in Common Workflow Language (
 
 # From FastQ file(s) to a BAM file
 
-* Workflows/fastqPE2bam.cwl
- * This workflow takes as input paired-end (PE) fastq files and outputs a BAM file.
+- Workflows/fastqPE2bam.cwl
+  - This workflow takes as input paired-end (PE) fastq files and outputs a BAM file.
