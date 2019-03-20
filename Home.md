@@ -31,27 +31,73 @@ $ cwltool Workflows/fastqPE2bam.cwl <job-file>
 reference:
     class: File
     format: http://edamontology.org/format_1929
-    path: <font color="Tomato">../../human-reseq.REF/hs37d5.fa</font>
-RG_ID: <font color="Tomato">small.ERR034597</font> # type "string"
+    path: ../../human-reseq.REF/hs37d5.fa
+RG_ID: ERR034597 # type "string"
 RG_PL: ILLUMINA # type "string"
-RG_PU: small.ERR034597 # type "string"
-RG_LB: small.ERR034597 # type "string"
+RG_PU: ERR034597 # type "string"
+RG_LB: ERR034597 # type "string"
 RG_SM: NA18942 # type "string"
 fq1:
     class: File
-    path: ../../human-reseq.DATA/small.ERR034597_1.fastq
+    path: ../../human-reseq.DATA/ERR034597_1.fastq
     format: http://edamontology.org/format_1930
 fq2:
     class: File
-    path: ../../human-reseq.DATA/small.ERR034597_2.fastq
+    path: ../../human-reseq.DATA/ERR034597_2.fastq
     format: http://edamontology.org/format_1930
 nthreads: 16 # type "int"
-outprefix: small.ERR034597 # type "string"
+outprefix: ERR034597 # type "string"
 ```
+</div></details>
+
+<details><summary>Input parameters specified in job file</summary><div>
 
 - reference (type "File")
   - Specify FASTA file for reference genome sequence that are used in mapping. Index files (.amb / .ann / .bwt / .pac / .sa) created by BWA are needed. 
 
 - RG_ID (type "string")
-  - Specify read group identifier. See [Sequence Alignment/Map Format Specification](http://samtools.github.io/hts-specs/SAMv1.pdf) for detail.
+  - Specify read group identifier. 
+
+- RG_PL (type "string")
+  - Specify read group platform/technology. 
+
+- RG_PU (type "string")
+  - Specify read group platform unit.
+
+- RG_LB (type "string")
+  - Specify read group library identifier.
+
+- RG_SM (type "string")
+  - Specify read group sample identifier.
+
+- fq1 (type "File")
+  - Specify FASTQ file of one of paired-end reads.
+
+- fq2 (type "File")
+  - Specify FASTQ file of one of paired-end reads.
+
+- nthreads (type "int")
+  - Specify the number of threads to be used.
+
+- outprefix (type "string")
+  - Specify output prefix. 
+
+See [Sequence Alignment/Map Format Specification](http://samtools.github.io/hts-specs/SAMv1.pdf) for details of read group description
 </div></details>
+
+<details><summary>Workflow steps</summary><div>
+
+- bwa mem (Version 0.7.12)
+- picard SortSam (Version 2.10.6)
+</div></details>
+
+<details><summary>Output files</summary><div>
+
+- <outprefix>.sam
+  - Results of mapping onto human reference genome in SAM format.
+
+- <outprefix>.bam
+  - Results of mapping onto human reference genome in BAM format.
+
+</div></details>
+
