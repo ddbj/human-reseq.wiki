@@ -25,3 +25,33 @@ $ cwltool Workflows/fastqPE2bam.cwl <job-file>
 ```
 </div></details>
 
+<details><summary>Job file example</summary><div>
+
+```
+reference:
+    class: File
+    format: http://edamontology.org/format_1929
+    path: ../../human-reseq.REF/hs37d5.fa
+RG_ID: small.ERR034597 # type "string"
+RG_PL: ILLUMINA # type "string"
+RG_PU: small.ERR034597 # type "string"
+RG_LB: small.ERR034597 # type "string"
+RG_SM: NA18942 # type "string"
+fq1:
+    class: File
+    path: ../../human-reseq.DATA/small.ERR034597_1.fastq
+    format: http://edamontology.org/format_1930
+fq2:
+    class: File
+    path: ../../human-reseq.DATA/small.ERR034597_2.fastq
+    format: http://edamontology.org/format_1930
+nthreads: 16 # type "int"
+outprefix: small.ERR034597 # type "string"
+```
+
+- reference (type "File")
+  - Specify FASTA file for reference genome sequence that are used in mapping. Index files (.amb / .ann / .bwt / .pac / .sa) created by BWA are needed. 
+
+- RG_ID (type "string")
+  - Specify read group identifier. See [Sequence Alignment/Map Format Specification](http://samtools.github.io/hts-specs/SAMv1.pdf) for detail.
+</div></details>
