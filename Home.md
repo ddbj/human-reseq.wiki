@@ -127,11 +127,14 @@ See [Sequence Alignment/Map Format Specification](http://samtools.github.io/hts-
 
 Output of this workflow includes the following files:
 
-- <outprefix>.sam
+- _outprefix_.sam
   - Results of mapping onto human reference genome in SAM format.
 
-- <outprefix>.bam
+- _outprefix_.bam
   - Results of mapping onto human reference genome in BAM format.
+
+- _outprefix_.bai
+  - Index file for the mapping results. 
 
 </div></details>
 
@@ -211,11 +214,14 @@ See [Sequence Alignment/Map Format Specification](http://samtools.github.io/hts-
 
 Output of this workflow includes the following files:
 
-- <outprefix>.sam
+- _outprefix_.sam
   - Results of mapping onto human reference genome in SAM format.
 
-- <outprefix>.bam
+- _outprefix_.bam
   - Results of mapping onto human reference genome in BAM format.
+
+- _outprefix_.bai
+  - Index file for the mapping results. 
 
 </div></details>
 
@@ -316,19 +322,19 @@ reference_interval_list_chrY:
 
 Output of this workflow includes the following files:
 
-- <outprefix>.bam.<reference_interval_name_autosome>.wgs_metrics
+- _outprefix_.bam._reference_interval_name_autosome_.wgs_metrics
   - WGS metrics for autosomes. 
 
-- <outprefix>.bam.<reference_interval_name_chrX>.wgs_metrics
+- _outprefix_.bam._reference_interval_name_chrX_.wgs_metrics
   - WGS metrics for chromosome X. 
 
-- <outprefix>.bam.<reference_interval_name_chrY>.wgs_metrics
+- _outprefix_.bam._reference_interval_name_chrY_.wgs_metrics
   - WGS metrics for chromosome Y. 
 
-- <outprefix>.g.vcf.gz
+- _outprefix_.g.vcf.gz
   - Results of genotype calling in genomic VCF format. 
 
-- <outprefix>.g.vcf.gz.tbi
+- _outprefix_.g.vcf.gz.tbi
   - Index file for the results of genotype calling. 
 
 </div></details>
