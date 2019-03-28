@@ -338,3 +338,125 @@ Output of this workflow includes the following files:
   - Index file for the results of genotype calling. 
 
 </div></details>
+
+
+## Workflows/bams2gvcf.woBQSR_male.cwl
+- This workflow takes as input a list of BAM files and outpus two genomic VCF file (one VCF file is for autosome variants, and another is for sex chromosome variants). This workflow does not perform base quality recalibration. This workflow assumes that the target sample is male.
+- PCR duplicons are removed using picard MarkDuplicates (version 2.10.6), which outputs a BAM file.
+- Metrics for the merged BAM file are calculated using samtools (1.6), picard CollectMultipleMetrics (version 2.18.23), and picard CollectWgsMetrics (version 2.10.6).
+- Variants on autosomes are called using gatk3 HaplotypeCaller (version 3.7.0) with ploidy=2 option. A genomic VCF file for autosome variants will be output.
+- Variants on sex chromosomes are called using gatk3 HaplotypeCaller (version 3.7.0) with ploidy=2 option for PAR regions and with ploidy=1 option for non-PAR regions. A genomic VCF file for sex chromosome (X/Y) variants will be output.
+
+<details><summary>Usage example</summary><div>
+
+```
+$ cwltool Workflows/bams2gvcf.woBQSR_male.cwl <job-file>
+```
+</div></details>
+
+<details><summary>Job file example</summary><div>
+
+```
+bam_files:  # type "File"
+  - class: File
+    path: ../NA18966.ERR234335.bam
+    format: http://edamontology.org/format_2572
+
+nthreads: 16 # type "int"
+
+outprefix: NA18966.woBQSR_male # type "string"
+chrXY_outprefix: NA18966.woBQSR_male.chrXY # type "string"
+
+reference:  # type "File"
+    class: File
+    format: http://edamontology.org/format_1929
+    path: ../../human-reseq.REF/hs37d5.fa
+reference_interval_name_autosome: autosome # type "string"
+reference_interval_list_autosome:
+    class: File
+    path: ../../human-reseq.REF/hs37d5.fa.autosomal.interval_list
+reference_interval_name_chrX: chrX # type "string"
+reference_interval_list_chrX:
+    class: File
+    path: ../../human-reseq.REF/hs37d5.fa.chrX.interval_list
+reference_interval_name_chrY: chrY # type "string"
+reference_interval_list_chrY:
+    class: File
+    path: ../../human-reseq.REF/hs37d5.fa.chrY.interval_list
+```
+</div></details>
+
+<details><summary>Input parameters specified in job file</summary><div>
+
+- bam_files (type "File[]" -- array of files)
+  - Specify BAM file(s) used for genotype calling. 
+
+- reference (type "File")
+  - Specify FASTA file for reference genome sequence. Index files (.fai / ^.dict) are needed. 
+
+- reference_interval_name_autosome (type "string") (default value = autosome)
+  - Specify interval name for autosomes. Used for determining output metrics file name. 
+
+- reference_interval_list_autosome (type "File")
+  - Specify interval list file for autosomes. Used for calculating WGS metrics.
+
+- reference_interval_name_chrX (type "string") (default value = chrX)
+  - Specify interval name for chromosome X. Used for determining output metrics file name. 
+
+- reference_interval_list_chrX (type "File")
+  - Specify interval list file for chromosome X. Used for calculating WGS metrics.
+
+- reference_interval_name_chrY (type "string") (default value = chrY)
+  - Specify interval name for chromosome Y. Used for determining output metrics file name. 
+
+- reference_interval_list_chrY (type "File")
+  - Specify interval list file for chromosome Y. Used for calculating WGS metrics. 
+
+- nthreads (type "int")
+  - Specify the number of threads to be used.
+
+- outprefix (type "string")
+  - Specify output prefix for autosomal variants. 
+
+- chrXY_outprefix (type "string")
+  - Specify output prefix for sex-chromosome variants.
+</div></details>
+
+<details><summary>Steps in this workflow</summary><div>
+
+- picard MarkDuplicates (Version 2.10.6)
+- picard CollectMultipleMetrics (Version 2.18.23)
+- samtools flagstat (Version 1.6)
+- samtools idxstats (Version 1.6)
+- picard CollectWgsMetrics (Version 2.10.6)
+- gatk3 HaplotypeCaller (Version 3.7.10)
+- gatk3 SelectVariants (Version 3.7.10)
+- bcctools concat (Version 1.6)
+- bcftools index (Version 1.6)
+</div></details>
+
+<details><summary>Output files</summary><div>
+
+Output of this workflow includes the following files:
+
+- _outprefix_.bam._reference_interval_name_autosome_.wgs_metrics
+  - WGS metrics for autosomes. 
+
+- _outprefix_.bam._reference_interval_name_chrX_.wgs_metrics
+  - WGS metrics for chromosome X. 
+
+- _outprefix_.bam._reference_interval_name_chrY_.wgs_metrics
+  - WGS metrics for chromosome Y. 
+
+- _outprefix_.g.vcf.gz
+  - Results of genotype calling for autosomes in genomic VCF format. 
+
+- _outprefix_.g.vcf.gz.tbi
+  - Index file for the results of genotype calling for autosomes. 
+
+- _chrXY_outprefix_.g.vcf.gz
+  - Results of genotype calling for sex-chromosomes in genomic VCF format. 
+
+- _chrXY_outprefix_.g.vcf.gz.tbi
+  - Index file for the results of genotype calling for sex-chromosomes.
+</div></details>
