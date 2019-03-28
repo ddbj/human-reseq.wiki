@@ -218,3 +218,117 @@ Output of this workflow includes the following files:
   - Results of mapping onto human reference genome in BAM format.
 
 </div></details>
+
+
+# From BAM file(s) to a genomic VCF file
+
+## Workflows/bams2gvcf.woBQSR_female.cwl
+- This workflow takes as input a list of BAM files and outpus a genomic VCF file. This workflow does not perform base quality recalibration. This workflow assumes that the target sample is female.
+- PCR duplicons are removed using picard MarkDuplicates (version 2.10.6), which outputs a BAM file.
+- Metrics for the merged BAM file are calculated using samtools (1.6), picard CollectMultipleMetrics (version 2.18.23), and picard CollectWgsMetrics (version 2.10.6).
+- Variants are called using gatk3 HaplotypeCaller (version 3.7.0) with ploidy=2 option. A genomic VCF file will be output.
+
+<details><summary>Usage example</summary><div>
+
+```
+$ cwltool Workflows/bams2gvcf.woBQSR_female.cwl <job-file>
+```
+</div></details>
+
+<details><summary>Job file example</summary><div>
+
+```
+bam_files:  # type "File"
+  - class: File
+    path: ../NA18939.SRR768162.bam
+    format: http://edamontology.org/format_2572
+  - class: File
+    path: ../NA18939.SRR768163.bam
+    format: http://edamontology.org/format_2572
+
+nthreads: 16 # type "int"
+
+outprefix: NA18939.woBQSR_female # type "string"
+
+reference:  # type "File"
+    class: File
+    format: http://edamontology.org/format_1929
+    path: ../../human-reseq.REF/hs37d5.fa
+reference_interval_name_autosome: autosome # type "string"
+reference_interval_list_autosome:
+    class: File
+    path: ../../human-reseq.REF/hs37d5.fa.autosomal.interval_list
+reference_interval_name_chrX: chrX # type "string"
+reference_interval_list_chrX:
+    class: File
+    path: ../../human-reseq.REF/hs37d5.fa.chrX.interval_list
+reference_interval_name_chrY: chrY # type "string"
+reference_interval_list_chrY:
+    class: File
+    path: ../../human-reseq.REF/hs37d5.fa.chrY.interval_list
+```
+</div></details>
+
+<details><summary>Input parameters specified in job file</summary><div>
+
+- bam_files (type "File[]" -- array of files)
+  - Specify BAM file(s) used for genotype calling. 
+
+- reference (type "File")
+  - Specify FASTA file for reference genome sequence. Index files (.fai / ^.dict) are needed. 
+
+- reference_interval_name_autosome (type "string") (default value = autosome)
+  - Specify interval name for autosomes. Used for determining output metrics file name. 
+
+- reference_interval_list_autosome (type "File")
+  - Specify interval list file for autosomes. Used for calculating WGS metrics.
+
+- reference_interval_name_chrX (type "string") (default value = chrX)
+  - Specify interval name for chromosome X. Used for determining output metrics file name. 
+
+- reference_interval_list_chrX (type "File")
+  - Specify interval list file for chromosome X. Used for calculating WGS metrics.
+
+- reference_interval_name_chrY (type "string") (default value = chrY)
+  - Specify interval name for chromosome Y. Used for determining output metrics file name. 
+
+- reference_interval_list_chrY (type "File")
+  - Specify interval list file for chromosome Y. Used for calculating WGS metrics. 
+
+- nthreads (type "int")
+  - Specify the number of threads to be used.
+
+- outprefix (type "string")
+  - Specify output prefix. 
+</div></details>
+
+<details><summary>Steps in this workflow</summary><div>
+
+- picard MarkDuplicates (Version 2.10.6)
+- picard CollectMultipleMetrics (Version 2.18.23)
+- samtools flagstat (Version 1.6)
+- samtools idxstats (Version 1.6)
+- picard CollectWgsMetrics (Version 2.10.6)
+- gatk3 HaplotypeCaller (Version 3.7.10)
+</div></details>
+
+<details><summary>Output files</summary><div>
+
+Output of this workflow includes the following files:
+
+- <outprefix>.bam.<reference_interval_name_autosome>.wgs_metrics
+  - WGS metrics for autosomes. 
+
+- <outprefix>.bam.<reference_interval_name_chrX>.wgs_metrics
+  - WGS metrics for chromosome X. 
+
+- <outprefix>.bam.<reference_interval_name_chrY>.wgs_metrics
+  - WGS metrics for chromosome Y. 
+
+- <outprefix>.g.vcf.gz
+  - Results of genotype calling in genomic VCF format. 
+
+- <outprefix>.g.vcf.gz.tbi
+  - Index file for the results of genotype calling. 
+
+</div></details>
