@@ -30,15 +30,6 @@ This repository includes several workflows written in Common Workflow Language (
   - hs37d5.fa.autosomal.interval_list
   - hs37d5.fa.chrX.interval_list
   - hs37d5.fa.chrY.interval_list
-- Reference genome data with masking XTR region and index files
-  - hs37d5_PAR3.fa
-  - hs37d5_PAR3.fa.amb
-  - hs37d5_PAR3.fa.ann
-  - hs37d5_PAR3.fa.bwt
-  - hs37d5_PAR3.fa.pac
-  - hs37d5_PAR3.fa.sa
-  - hs37d5_PAR3.fa.dict
-  - hs37d5_PAR3.fa.fai  
 
 We will create download site to provide these data in near future.
 </div></details>
