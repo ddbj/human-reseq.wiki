@@ -30,6 +30,10 @@ This repository includes several workflows written in Common Workflow Language (
   - hs37d5.fa.autosomal.interval_list
   - hs37d5.fa.chrX.interval_list
   - hs37d5.fa.chrY.interval_list
+- GATK Resource Bundle data (required only for running Workflows/bams2gvcf.wBQSR.cwl) ... The following files can be downloaded from [GATK Resource Bundle web site](https://software.broadinstitute.org/gatk/download/bundle).
+  - dbsnp_138.b37.vcf.gz
+  - Mills_and_1000G_gold_standard.indels.b37.vcf.gz
+  - 1000G_phase1.indels.b37.vcf.gz
 
 We will create download site to provide these data in near future.
 </div></details>
@@ -587,4 +591,3 @@ Output of this workflow includes the following files:
   - Index file for the results of genotype calling. 
 
 </div></details>
-
