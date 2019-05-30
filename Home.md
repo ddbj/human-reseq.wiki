@@ -8,7 +8,7 @@ This repository includes several workflows written in Common Workflow Language (
 
 - Memory ≥ 64GB
 - #. Threads ≥ 16
-- Disk space ≥ 4TB
+- Disk space ≥ ~100GB / sample (depends on read depth)
 </div></details>
 
 <details><summary>Install software</summary><div>
@@ -30,6 +30,7 @@ This repository includes several workflows written in Common Workflow Language (
   - hs37d5.fa.autosomal.interval_list
   - hs37d5.fa.chrX.interval_list
   - hs37d5.fa.chrY.interval_list
+  - These files can be downloaded from the [DDBJ FTP site](ftp://ftp.ddbj.nig.ac.jp/software/pipeline/human-reseq/data/release-20190422/  )
 - GATK Resource Bundle data (required only for running Workflows/bams2gvcf.wBQSR.cwl) ... The following files can be downloaded from [GATK Resource Bundle web site](https://software.broadinstitute.org/gatk/download/bundle).
   - dbsnp_138.b37.vcf
   - dbsnp_138.b37.vcf.idx
