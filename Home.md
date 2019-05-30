@@ -18,7 +18,7 @@ This repository includes several workflows written in Common Workflow Language (
 
 <details><summary>Data required to run workflows</summary><div>
 
-- Reference genome data and index files
+- Reference genome data and index files ... The following files can be downloaded from [DDBJ FTP site](ftp://ftp.ddbj.nig.ac.jp/software/pipeline/human-reseq/data/release-20190422/).
   - hs37d5.fa
   - hs37d5.fa.amb
   - hs37d5.fa.ann
@@ -30,7 +30,6 @@ This repository includes several workflows written in Common Workflow Language (
   - hs37d5.fa.autosomal.interval_list
   - hs37d5.fa.chrX.interval_list
   - hs37d5.fa.chrY.interval_list
-  - These files can be downloaded from the [DDBJ FTP site](ftp://ftp.ddbj.nig.ac.jp/software/pipeline/human-reseq/data/release-20190422/  )
 - GATK Resource Bundle data (required only for running Workflows/bams2gvcf.wBQSR.cwl) ... The following files can be downloaded from [GATK Resource Bundle web site](https://software.broadinstitute.org/gatk/download/bundle).
   - dbsnp_138.b37.vcf
   - dbsnp_138.b37.vcf.idx
@@ -39,7 +38,6 @@ This repository includes several workflows written in Common Workflow Language (
   - 1000G_phase1.indels.b37.vcf
   - 1000G_phase1.indels.b37.vcf.idx
 
-We will create download site to provide these data in near future.
 </div></details>
 
 ## From FastQ file(s) to a BAM file
