@@ -1,5 +1,5 @@
 [![GitHub](https://img.shields.io/github/license/ddbj/human-reseq.svg)](https://github.com/ddbj/human-reseq/blob/master/LICENSE)
-![GitHub top language](https://img.shields.io/github/languages/top/ddbj/human-reseq.svg)
+[![GitHub top language](https://img.shields.io/github/languages/top/ddbj/human-reseq.svg)](https://github.com/common-workflow-language/common-workflow-language)
 ![GitHub release](https://img.shields.io/github/release/ddbj/human-reseq.svg)
 ![GitHub Release Date](https://img.shields.io/github/release-date/ddbj/human-reseq.svg)
 ![GitHub repo size](https://img.shields.io/github/repo-size/ddbj/human-reseq.svg)
