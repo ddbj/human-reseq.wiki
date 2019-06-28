@@ -1,5 +1,6 @@
 ![GitHub](https://img.shields.io/github/license/ddbj/human-reseq.svg)
 ![GitHub repo size](https://img.shields.io/github/repo-size/ddbj/human-reseq.svg)
+![GitHub Release Date](https://img.shields.io/github/release-date/ddbj/human-reseq.svg)
 
 # Human Re-sequencing Data Analysis
 
