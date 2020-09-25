@@ -48,7 +48,7 @@ This repository includes several workflows written in Common Workflow Language (
 
 We downloaded original paired-end WGS data in cram format for 8 males from [1000 Genomes Project](https://www.internationalgenome.org/data-portal/sample), converted the format from cram to BAM, downsampled with probability of 0.001, and converted the format from BAM to FastQ.
 The following file can be downloaded from [DBCLS web site](http://data.dbcls.jp/~inutano/human-reseq/test/data/).
-- 20200924-test-data.tar.gz
+- 20200924-test-data.tar.gz (422.8MB)
 </div></details>
 
 
