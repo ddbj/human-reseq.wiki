@@ -42,8 +42,16 @@ This repository includes several workflows written in Common Workflow Language (
   - Mills_and_1000G_gold_standard.indels.b37.vcf.idx
   - 1000G_phase1.indels.b37.vcf
   - 1000G_phase1.indels.b37.vcf.idx
-
 </div></details>
+
+<details><summary>Small open data for testing</summary><div>
+
+We downloaded original paired-end WGS data in cram format for 8 males from [1000 Genomes Project](https://www.internationalgenome.org/data-portal/sample), converted the format from cram to BAM, downsampled with probability of 0.001, and converted the format from BAM to FastQ.
+The following file can be downloaded from [DBCLS web site](http://data.dbcls.jp/~inutano/human-reseq/test/data/).
+- 20200924-test-data.tar.gz
+</div></details>
+
+
 
 ## From FastQ file(s) to a BAM file
 
